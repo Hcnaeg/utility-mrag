@@ -8,6 +8,9 @@ from collections import Counter
 from typing import Iterable, List, Sequence
 
 
+_PUNCTUATION = frozenset(string.punctuation)
+
+
 def accuracy(predictions: Sequence[str], targets: Sequence[str]) -> float:
     """Exact-match accuracy after stripping whitespace."""
     if len(predictions) != len(targets):
@@ -23,7 +26,7 @@ def accuracy(predictions: Sequence[str], targets: Sequence[str]) -> float:
 def _normalize(text: str) -> str:
     text = text.lower().strip()
     text = re.sub(r"\b(a|an|the)\b", " ", text)
-    text = "".join(ch for ch in text if ch not in set(string.punctuation))
+    text = "".join(ch for ch in text if ch not in _PUNCTUATION)
     text = re.sub(r"\s+", " ", text).strip()
     return text
 
